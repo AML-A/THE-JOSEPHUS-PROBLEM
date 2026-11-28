@@ -1,0 +1,471 @@
+/* =========================================================
+   JOSEPHUS PROBLEM — INTERACTIVE GAME STYLES
+   ========================================================= */
+
+/* ---------- RESET ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* ---------- BASE ---------- */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: radial-gradient(circle at 30% 20%, #1e2a4a 0%, #0b1020 60%, #05070f 100%);
+  background-attachment: fixed;
+  color: #e8eefc;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 24px;
+  gap: 24px;
+  flex-wrap: wrap;
+  overflow-x: hidden;
+}
+
+/* Animated subtle background glow */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background:
+    radial-gradient(circle at 80% 10%, rgba(177, 140, 255, 0.08), transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(110, 198, 255, 0.08), transparent 40%);
+  pointer-events: none;
+  z-index: 0;
+  animation: drift 18s ease-in-out infinite alternate;
+}
+
+@keyframes drift {
+  0%   { transform: translate(0, 0) scale(1); }
+  100% { transform: translate(-20px, 20px) scale(1.05); }
+}
+
+/* ---------- TYPOGRAPHY ---------- */
+h1 {
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  background: linear-gradient(90deg, #6ec6ff, #b18cff, #ff8ad8);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: shimmer 4s linear infinite;
+}
+
+@keyframes shimmer {
+  0%   { background-position: 0% center; }
+  100% { background-position: 200% center; }
+}
+
+.subtitle {
+  color: #8fa3c8;
+  font-size: 0.85rem;
+  margin-bottom: 18px;
+}
+
+/* ---------- PANELS ---------- */
+.panel {
+  position: relative;
+  z-index: 1;
+  background: rgba(20, 30, 55, 0.75);
+  border: 1px solid rgba(110, 198, 255, 0.18);
+  border-radius: 16px;
+  padding: 20px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.panel:hover {
+  border-color: rgba(110, 198, 255, 0.35);
+  box-shadow:
+    0 10px 40px rgba(0, 0, 0, 0.45),
+    0 0 0 1px rgba(110, 198, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.left-panel {
+  width: 320px;
+  flex-shrink: 0;
+}
+
+.right-panel {
+  flex: 1;
+  min-width: 480px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* ---------- FORM ELEMENTS ---------- */
+label {
+  display: block;
+  font-size: 0.8rem;
+  color: #9bb4dd;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 600;
+}
+
+input[type="number"] {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(110, 198, 255, 0.3);
+  background: rgba(10, 18, 35, 0.9);
+  color: #e8eefc;
+  font-size: 1rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="number"]:focus {
+  border-color: #6ec6ff;
+  box-shadow: 0 0 0 3px rgba(110, 198, 255, 0.15);
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.row {
+  margin-bottom: 16px;
+}
+
+/* ---------- SLIDER ---------- */
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+input[type="range"] {
+  flex: 1;
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #6ec6ff, #b18cff);
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8eefc;
+  border: 2px solid #6ec6ff;
+  box-shadow: 0 0 10px rgba(110, 198, 255, 0.6);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #e8eefc;
+  border: 2px solid #6ec6ff;
+  box-shadow: 0 0 10px rgba(110, 198, 255, 0.6);
+  cursor: pointer;
+}
+
+.speed-val {
+  font-size: 0.8rem;
+  color: #9bb4dd;
+  min-width: 50px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- BUTTONS ---------- */
+.btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+button {
+  flex: 1;
+  min-width: 90px;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: none;
+  font-size: 0.85rem;
+  font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+  letter-spacing: 0.3px;
+  position: relative;
+  overflow: hidden;
+}
+
+button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.25) 50%, transparent 70%);
+  transform: translateX(-100%);
+  transition: transform 0.5s ease;
+}
+
+button:hover:not(:disabled)::after {
+  transform: translateX(100%);
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+}
+
+button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-start {
+  background: linear-gradient(135deg, #2ecc71, #1abc9c);
+  color: #032015;
+  box-shadow: 0 4px 14px rgba(46, 204, 113, 0.35);
+}
+.btn-start:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(46, 204, 113, 0.55);
+}
+
+.btn-step {
+  background: linear-gradient(135deg, #6ec6ff, #4a9eff);
+  color: #031428;
+  box-shadow: 0 4px 14px rgba(110, 198, 255, 0.35);
+}
+.btn-step:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(110, 198, 255, 0.55);
+}
+
+.btn-reset {
+  background: linear-gradient(135deg, #ff8ad8, #b18cff);
+  color: #1a0328;
+  box-shadow: 0 4px 14px rgba(255, 138, 216, 0.35);
+}
+.btn-reset:hover:not(:disabled) {
+  box-shadow: 0 6px 20px rgba(255, 138, 216, 0.55);
+}
+
+/* ---------- DIVIDER ---------- */
+.divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(110, 198, 255, 0.3), transparent);
+  margin: 16px 0;
+}
+
+/* ---------- ALGORITHM BOXES ---------- */
+.algo-box {
+  background: rgba(10, 18, 35, 0.7);
+  border-radius: 12px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-left: 3px solid;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.algo-box:hover {
+  background: rgba(15, 25, 48, 0.85);
+  transform: translateX(3px);
+}
+
+.algo-queue { border-color: #6ec6ff; }
+.algo-rec   { border-color: #b18cff; }
+
+.algo-box .name {
+  font-weight: 700;
+  font-size: 0.85rem;
+  margin-bottom: 4px;
+}
+.algo-queue .name { color: #6ec6ff; }
+.algo-rec .name   { color: #b18cff; }
+
+.algo-box .val {
+  font-size: 1.4rem;
+  font-weight: 800;
+  color: #fff;
+  font-variant-numeric: tabular-nums;
+}
+
+.algo-box .meta {
+  color: #8fa3c8;
+  font-size: 0.72rem;
+  margin-top: 2px;
+}
+
+/* ---------- CANVAS ---------- */
+canvas {
+  border-radius: 16px;
+  background: rgba(8, 14, 28, 0.6);
+  border: 1px solid rgba(110, 198, 255, 0.15);
+  max-width: 100%;
+  height: auto;
+  display: block;
+  box-shadow: inset 0 0 40px rgba(110, 198, 255, 0.05);
+}
+
+/* ---------- LOG ---------- */
+.log {
+  margin-top: 16px;
+  width: 100%;
+  max-height: 130px;
+  overflow-y: auto;
+  background: rgba(10, 18, 35, 0.7);
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 0.8rem;
+  line-height: 1.7;
+  border: 1px solid rgba(110, 198, 255, 0.12);
+}
+
+.log::-webkit-scrollbar {
+  width: 8px;
+}
+.log::-webkit-scrollbar-track {
+  background: rgba(110, 198, 255, 0.05);
+  border-radius: 4px;
+}
+.log::-webkit-scrollbar-thumb {
+  background: rgba(110, 198, 255, 0.3);
+  border-radius: 4px;
+}
+.log::-webkit-scrollbar-thumb:hover {
+  background: rgba(110, 198, 255, 0.5);
+}
+
+.log-title {
+  color: #9bb4dd;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.log-entry {
+  color: #cdd9f0;
+  padding: 2px 0;
+  animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateX(-5px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+.log-entry .elim { color: #ff6b8a; font-weight: 700; }
+.log-entry .survivor { color: #2ecc71; font-weight: 800; }
+
+/* ---------- WINNER BANNER ---------- */
+.winner-banner {
+  margin-top: 14px;
+  text-align: center;
+  font-size: 1.15rem;
+  font-weight: 800;
+  padding: 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(46, 204, 113, 0.18), rgba(110, 198, 255, 0.18));
+  border: 1px solid rgba(46, 204, 113, 0.4);
+  color: #6ef0a8;
+  display: none;
+  box-shadow: 0 0 30px rgba(46, 204, 113, 0.25);
+}
+
+.winner-banner.show {
+  display: block;
+  animation: pop 0.5s cubic-bezier(0.68, -0.55, 0.27, 1.55), glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes pop {
+  0%   { transform: scale(0.85); opacity: 0; }
+  100% { transform: scale(1);    opacity: 1; }
+}
+
+@keyframes glow {
+  0%   { box-shadow: 0 0 20px rgba(46, 204, 113, 0.2); }
+  100% { box-shadow: 0 0 40px rgba(46, 204, 113, 0.5); }
+}
+
+/* ---------- LEGEND ---------- */
+.legend {
+  display: flex;
+  gap: 16px;
+  margin-top: 10px;
+  font-size: 0.75rem;
+  color: #9bb4dd;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.legend span::before {
+  content: '●';
+  margin-right: 5px;
+}
+
+.lg-alive::before   { color: #6ec6ff; }
+.lg-current::before { color: #ffd166; }
+.lg-elim::before    { color: #ff6b8a; }
+.lg-winner::before  { color: #2ecc71; }
+
+/* ---------- HINT ---------- */
+.hint {
+  font-size: 0.72rem;
+  color: #6d7fa0;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 900px) {
+  body {
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+  }
+
+  .left-panel,
+  .right-panel {
+    width: 100%;
+    min-width: unset;
+    max-width: 640px;
+  }
+
+  canvas {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 { font-size: 1.3rem; }
+  .panel { padding: 16px; }
+  button { font-size: 0.8rem; padding: 10px 12px; }
+  .algo-box .val { font-size: 1.2rem; }
+}

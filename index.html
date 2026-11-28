@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Josephus Problem — Interactive Game</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ 
+  <div class="panel left-panel">
+    <h1>Josephus Problem</h1>
+    <p class="subtitle">Interactive Game · DAA Project Part II</p>
+
+    <div class="row">
+      <label for="nInput">Number of People (n)</label>
+      <input type="number" id="nInput" min="1" max="60" value="7">
+    </div>
+
+    <div class="row">
+      <label>Animation Speed</label>
+      <div class="slider-wrap">
+        <input type="range" id="speedSlider" min="1" max="100" value="50">
+        <span class="speed-val" id="speedVal">50%</span>
+      </div>
+    </div>
+
+    <div class="btn-group">
+      <button class="btn-start" id="startBtn">▶ Start</button>
+      <button class="btn-step"  id="stepBtn" disabled>⏭ Step</button>
+    </div>
+    <div class="btn-group">
+      <button class="btn-reset" id="resetBtn">↺ Reset</button>
+    </div>
+
+    <div class="divider"></div>
+
+    <label>Algorithm Results</label>
+    <div class="algo-box algo-queue">
+      <div class="name">Circular Queue Simulation</div>
+      <div class="val" id="queueResult">—</div>
+      <div class="meta">Time: Θ(n) · Space: Θ(n)</div>
+    </div>
+    <div class="algo-box algo-rec">
+      <div class="name">Recursive Decrease-and-Conquer</div>
+      <div class="val" id="recResult">—</div>
+      <div class="meta">Time: Θ(log n) · Space: Θ(log n)</div>
+    </div>
+
+    <p class="hint">
+      Both algorithms must return the same survivor position.
+      The recursive method is faster for large n, but the queue
+      simulation is what we animate step-by-step.
+    </p>
+  </div>
+
+  <!-- ============ RIGHT PANEL: CANVAS + LOG ============ -->
+  <div class="panel right-panel">
+    <canvas id="gameCanvas" width="620" height="620"></canvas>
+
+    <div class="legend">
+      <span class="lg-alive">Alive</span>
+      <span class="lg-current">Counting</span>
+      <span class="lg-elim">Eliminated</span>
+      <span class="lg-winner">Survivor</span>
+    </div>
+
+    <div class="winner-banner" id="winnerBanner"></div>
+
+    <div class="log">
+      <div class="log-title">Elimination Log</div>
+      <div id="logContent"><span class="log-entry">Press Start to begin…</span></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

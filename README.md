@@ -49,10 +49,7 @@ Both algorithms always produce the **same survivor**, which the interface proves
 - 🌐 **No installation** — runs directly in any modern browser
 
   **josephus-game/**
-├── index.html      # UI structure (panels, canvas, controls, log)
-├── style.css       # Styling, animations, responsive layout
-├── script.js       # Both algorithms + animation logic
-└── README.md       # This file
+<img width="391" height="99" alt="image" src="https://github.com/user-attachments/assets/fd275573-374d-46de-b473-b20485e76332" />
 
 ## 🎮 How to Play
 1. Enter the number of people (1 – 60).

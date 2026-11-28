@@ -1,12 +1,4 @@
-/* =========================================================
-   JOSEPHUS PROBLEM — INTERACTIVE GAME
-   =========================================================
-   Algorithm 1: Circular Queue Simulation       — Θ(n) time / Θ(n) space
-   Algorithm 2: Recursive Decrease-and-Conquer — Θ(log n) time / Θ(log n) space
-   (k = 2 : eliminate every second person)
-   ========================================================= */
 
-// ---------- DOM ----------
 const canvas       = document.getElementById('gameCanvas');
 const ctx          = canvas.getContext('2d');
 const nInput       = document.getElementById('nInput');
@@ -20,7 +12,7 @@ const recResult    = document.getElementById('recResult');
 const logContent   = document.getElementById('logContent');
 const winnerBanner = document.getElementById('winnerBanner');
 
-// ---------- GAME STATE ----------
+// GAME STATE 
 let n                = 7;
 let people           = [];
 let eliminationOrder = [];
@@ -31,7 +23,7 @@ let timer            = null;
 let playing          = false;
 let pulse            = 0;
 
-// ---------- ALGORITHM 1: CIRCULAR QUEUE SIMULATION ----------
+// ALGORITHM 1: CIRCULAR QUEUE SIMULATION 
 function josephusQueue(n) {
   const queue = [];
   for (let i = 1; i <= n; i++) queue.push(i);
@@ -45,7 +37,7 @@ function josephusQueue(n) {
   return { eliminated, survivor: queue[0] };
 }
 
-// ---------- ALGORITHM 2: RECURSIVE DECREASE-AND-CONQUER ----------
+// ALGORITHM 2: RECURSIVE DECREASE-AND-CONQUER 
 function josephusRecursive(n) {
   if (n === 1) return 1;
   if (n % 2 === 0) {
@@ -57,7 +49,7 @@ function josephusRecursive(n) {
   }
 }
 
-// ---------- SETUP ----------
+// SETUP 
 function setupGame() {
   n = Math.max(1, Math.min(60, parseInt(nInput.value) || 7));
   nInput.value = n;
@@ -104,7 +96,7 @@ function setupGame() {
   draw();
 }
 
-// ---------- STEP LOGIC ----------
+// STEP LOGIC
 function performStep() {
   if (currentStep >= eliminationOrder.length) return;
 
@@ -166,9 +158,7 @@ function stopTimer() {
   if (timer) { clearTimeout(timer); timer = null; }
 }
 
-// ---------- CANVAS RENDERING ----------
-// Note: Canvas drawing is pixel-level, not CSS. Colors live here because
-// Canvas API requires them at draw time. Layout/sizing/panels use style.css.
+// CANVAS RENDERING 
 function draw() {
   const cx = canvas.width / 2;
   const cy = canvas.height / 2;
@@ -281,7 +271,7 @@ function animate() {
   requestAnimationFrame(animate);
 }
 
-// ---------- LOG ----------
+// LOG 
 function appendLog(html) {
   const div = document.createElement('div');
   div.className = 'log-entry';
@@ -290,7 +280,7 @@ function appendLog(html) {
   logContent.parentElement.scrollTop = logContent.parentElement.scrollHeight;
 }
 
-// ---------- EVENTS ----------
+// EVENTS
 startBtn.addEventListener('click', () => {
   if (animPhase === 'done') setupGame();
 
@@ -328,6 +318,6 @@ speedSlider.addEventListener('input', () => {
   speedVal.textContent = speedSlider.value + '%';
 });
 
-// ---------- INIT ----------
+// INIT
 setupGame();
 animate();
